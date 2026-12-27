@@ -39,7 +39,10 @@ omarchy plugin remove d4rk0n3.kotoba
 
 Found a mistake in a word or sentence? Please open an issue.
 
-Goes well with the [Murasaki theme](https://github.com/D4RK0N3dev/omarchy-murasaki-theme).
+## Goes well with
+
+- [Murasaki](https://github.com/D4RK0N3dev/omarchy-murasaki-theme): the dark violet theme this was made for
+- [Kanji Workspaces](https://github.com/D4RK0N3dev/omarchy-kanji-workspaces): workspaces numbered 一 to 十
 
 ## License
 
