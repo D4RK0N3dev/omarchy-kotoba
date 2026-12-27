@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "d4rk0n3.kotoba",
+  "name": "Kotoba",
+  "version": "1.2.0",
+  "author": "d4rk0n3",
+  "description": "A Japanese word of the day in the bar",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Kotoba (言葉)",
+    "description": "A Japanese word of the day in the bar",
+    "category": "Widgets",
+    "allowMultiple": false,
+    "defaultSection": "center"
+  },
+  "license": "MIT"
+}
