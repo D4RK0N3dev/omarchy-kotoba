@@ -15,7 +15,11 @@ BarWidget {
   property date today: new Date()
   property bool popupOpen: false
   readonly property var entry: Words.wordFor(root.today)
-  readonly property bool kanaOnly: entry.word === entry.reading
+  // "script": "kana" in shell.json leaves kanji out: words are written in
+  // hiragana, and loanwords stay in katakana as usual.
+  readonly property bool kanaScript: root.setting("script", "") === "kana"
+  readonly property bool kanaOnly: kanaScript || entry.word === entry.reading
+  readonly property string word: kanaScript ? entry.reading : entry.word
 
   // Polish follows the shell language; "polish": true or false in the widget's
   // shell.json entry overrides that.
@@ -46,7 +50,7 @@ BarWidget {
     id: button
     anchors.fill: parent
     bar: root.bar
-    text: root.kanaOnly || !root.showReading ? root.entry.word : root.entry.word + " " + root.entry.reading
+    text: root.kanaOnly || !root.showReading ? root.word : root.entry.word + " " + root.entry.reading
     tooltipText: strings.t("tooltip").arg(root.entry.romaji).arg(root.showPolish ? root.entry.pl : root.entry.en)
     onPressed: function(mouseButton) {
       if (mouseButton === Qt.LeftButton) root.popupOpen = !root.popupOpen
@@ -77,7 +81,7 @@ BarWidget {
       }
       Text {
         textFormat: Text.PlainText
-        text: root.entry.word
+        text: root.word
         color: Commons.Color.accent
         font.family: Style.font.family
         font.pixelSize: Style.font.displayLarge
@@ -122,12 +126,13 @@ BarWidget {
         width: parent.width
         wrapMode: Text.Wrap
         textFormat: Text.PlainText
-        text: root.entry.example
+        text: root.kanaScript ? root.entry.exampleReading : root.entry.example
         color: Commons.Color.accent
         font.family: Style.font.family
         font.pixelSize: Style.font.subtitle
       }
       Text {
+        visible: !root.kanaScript
         width: parent.width
         wrapMode: Text.Wrap
         textFormat: Text.PlainText

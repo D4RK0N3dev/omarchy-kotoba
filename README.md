@@ -31,6 +31,13 @@ Long words show without their reading, so the bar doesn't get crowded; the
 popup always has it. To always show or always hide it, add `"reading": true` or
 `"reading": false` to the same entry.
 
+## Without kanji
+
+For beginners: add `"script": "kana"` to the same entry to leave out kanji.
+Words are then written in hiragana, and loanwords such as コーヒー stay in katakana.
+
+![Kotoba without kanji](assets/kana.png)
+
 ## Remove
 
 ```bash
