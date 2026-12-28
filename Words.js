@@ -374,6 +374,30 @@ var words = [
   ["紫", "むらさき", "murasaki", "fiolet", "purple", "紫が一番好きな色です。", "Fiolet to mój ulubiony kolor.", "むらさきが いちばん すきな いろです。", "murasaki ga ichiban suki na iro desu.", "Purple is my favourite colour."]
 ]
 
+// ---- Scripts, picked with "script" in shell.json:
+//   kanji     月曜日, ordinary Japanese
+//   kana      no kanji: Japanese words in hiragana, loanwords in katakana
+//   hiragana  everything in hiragana
+//   katakana  everything in katakana
+function scriptName(value) {
+  var name = String(value || "").toLowerCase()
+  return ["kana", "hiragana", "katakana"].indexOf(name) !== -1 ? name : "kanji"
+}
+
+function shiftKana(text, from, to, by) {
+  return String(text).split("").map(function(c) {
+    return c >= from && c <= to ? String.fromCharCode(c.charCodeAt(0) + by) : c
+  }).join("")
+}
+
+// `reading` is written the "kana" way.
+function write(kanji, reading, script) {
+  if (script === "kana") return reading
+  if (script === "hiragana") return shiftKana(reading, "ァ", "ヶ", -0x60)
+  if (script === "katakana") return shiftKana(reading, "ぁ", "ゖ", 0x60)
+  return kanji
+}
+
 // The list starts at its first word on this day and moves one word a day.
 var START = new Date(2026, 11, 11)
 

@@ -15,11 +15,12 @@ BarWidget {
   property date today: new Date()
   property bool popupOpen: false
   readonly property var entry: Words.wordFor(root.today)
-  // "script": "kana" in shell.json leaves kanji out: words are written in
-  // hiragana, and loanwords stay in katakana as usual.
-  readonly property bool kanaScript: root.setting("script", "") === "kana"
+  // "script" in shell.json: "kanji" (default), "kana" (no kanji; loanwords
+  // stay in katakana as usual), or everything in "hiragana" or "katakana".
+  readonly property string script: Words.scriptName(root.setting("script", "kanji"))
+  readonly property bool kanaScript: script !== "kanji"
   readonly property bool kanaOnly: kanaScript || entry.word === entry.reading
-  readonly property string word: kanaScript ? entry.reading : entry.word
+  readonly property string word: Words.write(entry.word, entry.reading, script)
 
   // Polish follows the shell language; "polish": true or false in the widget's
   // shell.json entry overrides that.
@@ -126,7 +127,7 @@ BarWidget {
         width: parent.width
         wrapMode: Text.Wrap
         textFormat: Text.PlainText
-        text: root.kanaScript ? root.entry.exampleReading : root.entry.example
+        text: Words.write(root.entry.example, root.entry.exampleReading, root.script)
         color: Commons.Color.accent
         font.family: Style.font.family
         font.pixelSize: Style.font.subtitle

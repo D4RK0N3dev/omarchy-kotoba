@@ -31,10 +31,23 @@ Long words show without their reading, so the bar doesn't get crowded; the
 popup always has it. To always show or always hide it, add `"reading": true` or
 `"reading": false` to the same entry.
 
-## Without kanji
+## Kanji, hiragana or katakana
 
-For beginners: add `"script": "kana"` to the same entry to leave out kanji.
-Words are then written in hiragana, and loanwords such as コーヒー stay in katakana.
+Set `script` to choose how words are written:
+
+```bash
+omarchy bar set d4rk0n3.kotoba script kana
+```
+
+| `script` | 水 (water) | コーヒー (coffee) |
+|---|---|---|
+| `kanji` (default) | 水 みず | コーヒー |
+| `kana`: no kanji, each word in its usual kana | みず | コーヒー |
+| `hiragana`: everything in hiragana | みず | こーひー |
+| `katakana`: everything in katakana | ミズ | コーヒー |
+
+For beginners, `kana` is the best start: it is how the words are really written,
+just without kanji.
 
 ![Kotoba without kanji](assets/kana.png)
 
